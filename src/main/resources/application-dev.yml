@@ -1,0 +1,20 @@
+spring:
+  datasource:
+    password: tereeza
+
+tereeza:
+  security:
+    jwt-secret: dev-only-jwt-secret-change-me-0123456789abcdef
+    code-pepper: dev-only-code-pepper-change-me-0123456789abcdef
+    cookie-secure: false
+  dev:
+    seed-password: Dev-Password-123
+  escalation:
+    interval: PT30S
+
+logging:
+  level:
+    com.tereeza: DEBUG
+  jpa:
+    hibernate:
+      ddl-auto: update
