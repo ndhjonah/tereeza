@@ -1,0 +1,7 @@
+target/
+photos/
+node_modules/
+dist/
+.idea/
+*.iml
+*.log
