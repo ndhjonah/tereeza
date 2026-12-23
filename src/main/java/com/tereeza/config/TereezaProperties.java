@@ -15,13 +15,12 @@ public record TereezaProperties(
         @Valid Security security,
         @Valid Storage storage,
         @Valid @DefaultValue Limits limits,
-        Dev dev) {
+        Bootstrap bootstrap) {
 
     public record Security(
             @NotBlank @Size(min = 32) String jwtSecret,
             @NotBlank @Size(min = 32) String codePepper,
             @DefaultValue("60") @Min(5) @Max(1440) int tokenMinutes,
-            @DefaultValue("true") boolean cookieSecure,
             @DefaultValue("5") @Min(1) int maxFailedLogins,
             @DefaultValue("15") @Min(1) int lockMinutes) {
     }
@@ -44,6 +43,6 @@ public record TereezaProperties(
             @DefaultValue("72") @Min(1) int normalEscalationHours) {
     }
 
-    public record Dev(String seedPassword) {
+  public record Bootstrap(String adminEmail, String adminPassword) {
     }
 }
