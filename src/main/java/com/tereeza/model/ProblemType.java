@@ -28,9 +28,9 @@ public class ProblemType {
     private Long agencyId;
 
     @Column(nullable = false)
-    private boolean active;
+    private boolean active = true;
 
-    protected ProblemType() {
+    public ProblemType() {
     }
 
     public Long getId() {
@@ -51,5 +51,29 @@ public class ProblemType {
 
     public Long getAgencyId() {
         return agencyId;
+    }
+
+    public boolean isActive() {
+        return active;
+    }
+
+    public void setCode(String code) {
+        this.code = code;
+    }
+
+    public void setLabel(String label) {
+        this.label = label;
+    }
+
+    public void setUrgent(boolean urgent) {
+        this.urgent = urgent;
+    }
+
+    public void setAgencyId(Long agencyId) {
+        this.agencyId = agencyId;
+    }
+
+    public void setActive(boolean active) {
+        this.active = active;
     }
 }
