@@ -6,9 +6,9 @@ tereeza:
   security:
     jwt-secret: dev-only-jwt-secret-change-me-0123456789abcdef
     code-pepper: dev-only-code-pepper-change-me-0123456789abcdef
-    cookie-secure: false
-  dev:
-    seed-password: Dev-Password-123
+  bootstrap:
+    admin-email: admin@tereeza.local
+    admin-password: Dev-Password-123
   escalation:
     interval: PT30S
 
