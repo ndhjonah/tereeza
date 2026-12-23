@@ -27,7 +27,7 @@ public class Agency {
     @Column(nullable = false)
     private boolean active = true;
 
-    protected Agency() {
+    public Agency() {
     }
 
     public Long getId() {
@@ -48,5 +48,21 @@ public class Agency {
 
     public boolean isActive() {
         return active;
+    }
+
+    public void setCode(String code) {
+        this.code = code;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setRewardAmountUgx(int rewardAmountUgx) {
+        this.rewardAmountUgx = rewardAmountUgx;
+    }
+
+    public void setActive(boolean active) {
+        this.active = active;
     }
 }

@@ -24,7 +24,10 @@ public class District {
     @Column(nullable = false)
     private double longitude;
 
-    protected District() {
+    @Column(nullable = false, columnDefinition = "boolean default true")
+    private boolean active = true;
+
+    public District() {
     }
 
     public Long getId() {
@@ -41,5 +44,25 @@ public class District {
 
     public double getLongitude() {
         return longitude;
+    }
+
+    public boolean isActive() {
+        return active;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setLatitude(double latitude) {
+        this.latitude = latitude;
+    }
+
+    public void setLongitude(double longitude) {
+        this.longitude = longitude;
+    }
+
+    public void setActive(boolean active) {
+        this.active = active;
     }
 }

@@ -27,7 +27,7 @@ public class LookupService {
                 problemTypes.findByActiveTrueOrderByLabel().stream()
                         .map(p -> new ProblemTypeOption(p.getCode(), p.getLabel(), p.isUrgent()))
                         .toList(),
-                districts.findAllByOrderByName().stream()
+                districts.findByActiveTrueOrderByName().stream()
                         .map(d -> new DistrictOption(d.getId(), d.getName(), d.getLatitude(), d.getLongitude()))
                         .toList());
     }

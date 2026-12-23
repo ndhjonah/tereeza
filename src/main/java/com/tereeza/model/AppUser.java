@@ -80,6 +80,10 @@ public class AppUser {
     public String getFullName() {
         return fullName;
     }
+    
+     public String getPhone() {
+        return phone;
+    }
 
     public String getPasswordHash() {
         return passwordHash;
@@ -91,6 +95,11 @@ public class AppUser {
 
     public boolean isEnabled() {
         return enabled;
+    }
+    
+    
+    public void setEnabled(boolean enabled) {
+        this.enabled = enabled;
     }
 
     public int getFailedAttempts() {
