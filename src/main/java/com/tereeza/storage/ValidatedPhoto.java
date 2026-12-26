@@ -1,4 +1,6 @@
 package com.tereeza.storage;
 
-public record ValidatedPhoto() {
+import com.tereeza.model.ImageType;
+
+public record ValidatedPhoto(byte[] content, ImageType type) {
 }
