@@ -48,6 +48,7 @@ public class AuthService {
     public AppUser registerReporter(RegisterRequest request) {
         String email = request.email().strip().toLowerCase(Locale.ROOT);
         requireBcryptSafe(request.password());
+        requirePhone(request.phone());
         if (users.emailTaken(email)) {
             throw new ConflictException("That email is already registered.");
         }
@@ -85,6 +86,12 @@ public class AuthService {
         if (user.getFailedAttempts() >= security.maxFailedLogins()) {
             user.setLockedUntil(now.plus(Duration.ofMinutes(security.lockMinutes())));
             user.setFailedAttempts(0);
+        }
+    }
+
+    private static void requirePhone(String phone) {
+        if (!PhoneNumbers.isValid(phone)) {
+            throw new FieldValidationException("phone", "Enter a Ugandan mobile number such as 0772123456");
         }
     }
 
