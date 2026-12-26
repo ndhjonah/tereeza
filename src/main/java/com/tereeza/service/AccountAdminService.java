@@ -71,7 +71,7 @@ public class AccountAdminService {
     public AccountResponse createStaff(CurrentUser actor, StaffRequest request) {
         long agencyId = requireAgency(actor);
         return AccountResponse.of(save(request.email(), request.fullName(), request.phone(), request.password(),
-                Role.valueOf(request.role()), agencyId));
+                staffRole(request.role()), agencyId));
     }
 
     @Transactional(readOnly = true)
@@ -92,6 +92,17 @@ public class AccountAdminService {
         return AccountResponse.of(user);
     }
 
+    private static Role staffRole(String name) {
+        String role = name.strip().toUpperCase(Locale.ROOT);
+        if (role.equals("SUPERVISOR")) {
+            return Role.SUPERVISOR;
+        }
+        if (role.equals("TECHNICIAN")) {
+            return Role.TECHNICIAN;
+        }
+        throw new FieldValidationException("role", "Role must be SUPERVISOR or TECHNICIAN");
+    }
+
     private long requireAgency(CurrentUser actor) {
         if (actor.agencyId() == null) {
             throw new ForbiddenException("Your account is not linked to an agency.");
@@ -101,6 +112,9 @@ public class AccountAdminService {
 
     private AppUser save(String rawEmail, String fullName, String phone, String password, Role role, long agencyId) {
         String email = rawEmail.strip().toLowerCase(Locale.ROOT);
+        if (!PhoneNumbers.isValid(phone)) {
+            throw new FieldValidationException("phone", "Enter a Ugandan mobile number such as 0772123456");
+        }
         if (password.getBytes(StandardCharsets.UTF_8).length > BCRYPT_MAX_BYTES) {
             throw new FieldValidationException("password", "That password is too long");
         }
