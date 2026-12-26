@@ -47,6 +47,7 @@ public class ReferenceAdminService {
     @Transactional
     public AgencyResponse createAgency(AgencyRequest request) {
         String code = request.code().strip().toUpperCase(Locale.ROOT);
+        requireCodeFormat(code);
         if (agencies.existsByCodeIgnoreCase(code)) {
             throw new ConflictException("An agency with that code already exists.");
         }
@@ -83,6 +84,7 @@ public class ReferenceAdminService {
     @Transactional
     public ProblemTypeResponse createProblemType(ProblemTypeRequest request) {
         String code = request.code().strip().toUpperCase(Locale.ROOT);
+        requireCodeFormat(code);
         if (problemTypes.existsByCodeIgnoreCase(code)) {
             throw new ConflictException("A problem type with that code already exists.");
         }
@@ -159,6 +161,15 @@ public class ReferenceAdminService {
         District district = requireDistrict(id);
         district.setActive(active);
         return DistrictResponse.of(district);
+    }
+
+    private static void requireCodeFormat(String code) {
+        for (char c : code.toCharArray()) {
+            boolean allowed = (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '_';
+            if (!allowed) {
+                throw new FieldValidationException("code", "Use only capital letters, digits and underscores");
+            }
+        }
     }
 
     private Agency requireAgency(long id) {
