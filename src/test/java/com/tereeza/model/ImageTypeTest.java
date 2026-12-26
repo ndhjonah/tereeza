@@ -37,4 +37,4 @@ class ImageTypeTest {
         assertThat(ImageType.detect(new byte[]{(byte) 0xFF})).isEmpty();
     }
     }
-    
+
