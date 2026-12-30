@@ -1,4 +1,7 @@
 package com.tereeza.dto.request;
 
-public record AssignRequest() {
+import jakarta.validation.constraints.NotNull;
+import java.time.LocalDate;
+
+public record AssignRequest(@NotNull Long technicianId, @NotNull LocalDate targetDate) {
 }
