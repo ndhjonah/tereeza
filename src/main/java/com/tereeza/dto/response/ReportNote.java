@@ -1,4 +1,7 @@
 package com.tereeza.dto.response;
 
-public record ReportNote() {
+import java.time.Instant;
+
+public record ReportNote(String landmark, String note, Instant reportedAt) {
+
 }
