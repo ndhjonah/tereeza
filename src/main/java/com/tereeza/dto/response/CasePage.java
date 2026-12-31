@@ -1,4 +1,6 @@
 package com.tereeza.dto.response;
 
-public record CasePage() {
+import java.util.List;
+
+public record CasePage(List<CaseSummary> items, Long nextCursor) {
 }
